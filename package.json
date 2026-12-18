@@ -8,12 +8,20 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "node --test"
+    "test": "node --test",
+    "cap:sync": "npm run build && cap sync",
+    "android:build": "npm run build && cap sync android && android/gradlew -p android assembleDebug",
+    "android:open": "cap open android"
   },
   "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/share": "^8.0.3",
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.7.1",
     "vite": "^6.1.0"
   }
 }

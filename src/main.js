@@ -31,6 +31,9 @@ const historyCount = $('#history-count');
 const installButton = $('#install-button');
 const menuToggle = $('#menu-toggle');
 const mainNav = $('#main-nav');
+// Capacitor serves the same local build inside Android. A second service
+// worker is unnecessary there and can interfere with the native web view.
+const isNativeShell = window.Capacitor?.isNativePlatform?.() === true;
 
 let activeType = 'link';
 let currentPayload = '';
@@ -200,15 +203,51 @@ function showToast(text, isError = false) {
   }, 3600);
 }
 
-function triggerDownload(blob, extension) {
+function blobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(reader.error || new Error('Le fichier n’a pas pu être lu.'));
+    reader.onload = () => {
+      const result = String(reader.result || '');
+      resolve(result.slice(result.indexOf(',') + 1));
+    };
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function triggerDownload(blob, extension) {
+  const filename = `${safeFilename(currentLabel)}-qr.${extension}`;
+
+  if (isNativeShell) {
+    // Android WebViews do not consistently honor blob downloads. Write to the
+    // app cache and let the user save or share through the native share sheet.
+    const [{ Filesystem, Directory }, { Share }] = await Promise.all([
+      import('@capacitor/filesystem'),
+      import('@capacitor/share'),
+    ]);
+    const writtenFile = await Filesystem.writeFile({
+      path: filename,
+      data: await blobToBase64(blob),
+      directory: Directory.Cache,
+    });
+    await Share.share({
+      title: 'QR Atelier',
+      text: 'Votre QR code est prêt.',
+      url: writtenFile.uri,
+      dialogTitle: 'Enregistrer ou partager le QR code',
+    });
+    return true;
+  }
+
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = `${safeFilename(currentLabel)}-qr.${extension}`;
+  anchor.download = filename;
   document.body.append(anchor);
   anchor.click();
   anchor.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+  return false;
 }
 
 function makeExportCanvas() {
@@ -232,8 +271,10 @@ async function downloadPng() {
   downloadPngButton.disabled = true;
   try {
     const blob = await canvasToBlob(makeExportCanvas());
-    triggerDownload(blob, 'png');
-    showToast('Votre QR code PNG est prêt. Pensez à le tester avant de le partager !');
+    const openedNativeShare = await triggerDownload(blob, 'png');
+    showToast(openedNativeShare
+      ? 'Fichier prêt : choisissez « Enregistrer dans Fichiers » ou une application de partage.'
+      : 'Votre QR code PNG est prêt. Pensez à le tester avant de le partager !');
   } catch (error) {
     showToast(error.message || 'Le téléchargement a échoué. Réessayez.', true);
   } finally {
@@ -241,12 +282,17 @@ async function downloadPng() {
   }
 }
 
-function downloadSvg() {
+async function downloadSvg() {
   if (!renderPreview()) return;
   try {
     const svg = createQrSvg(currentPayload, currentOptions);
-    triggerDownload(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), 'svg');
-    showToast('Votre QR code vectoriel SVG est prêt à être utilisé.');
+    const openedNativeShare = await triggerDownload(
+      new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }),
+      'svg',
+    );
+    showToast(openedNativeShare
+      ? 'Fichier SVG prêt : utilisez le menu Android pour l’enregistrer ou le partager.'
+      : 'Votre QR code vectoriel SVG est prêt à être utilisé.');
   } catch (error) {
     showToast(error.message || 'Le fichier SVG n’a pas pu être créé.', true);
   }
@@ -547,7 +593,7 @@ $('#year').textContent = String(new Date().getFullYear());
 renderHistory();
 renderPreview();
 
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
+if (!isNativeShell && 'serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {
       // The app remains fully usable online if registration is unavailable.
