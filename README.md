@@ -4,7 +4,7 @@
 
 **QR Atelier transforme un lien, un message, un réseau Wi‑Fi ou une fiche contact en QR code personnalisable.** L’application est disponible sur le web et sur Android, sans compte à créer.
 
-**[Ouvrir le site](https://jokioholmes.github.io/Generateur-de-code-QR/)** · **[Voir les builds Android](https://github.com/Jokioholmes/Generateur-de-code-QR/actions/workflows/android.yml)** · **[Voir le code](https://github.com/Jokioholmes/Generateur-de-code-QR)**
+**[Ouvrir le site](https://jokioholmes.github.io/Generateur-de-code-QR/)** · **[Télécharger l’APK Android](https://github.com/Jokioholmes/Generateur-de-code-QR/releases/download/android-debug/qr-atelier-debug.apk)** · **[Voir le code](https://github.com/Jokioholmes/Generateur-de-code-QR)**
 
 <p align="center">
   <img src="docs/images/qr-atelier-hero.png" alt="Page d’accueil de QR Atelier sur ordinateur" width="1100">
@@ -66,11 +66,10 @@ L’historique est enregistré uniquement sur l’appareil, et seulement lorsque
 
 ## Installer l’application Android
 
-1. Ouvrez **[les builds Android](https://github.com/Jokioholmes/Generateur-de-code-QR/actions/workflows/android.yml)** et sélectionnez le dernier run réussi.
-2. Dans **Artifacts**, téléchargez **`qr-atelier-debug-apk`**, puis extrayez le fichier `.apk` de l’archive.
-3. Transférez-le sur votre téléphone et autorisez l’installation depuis cette source dans les réglages Android.
+1. **[Téléchargez directement l’APK Android](https://github.com/Jokioholmes/Generateur-de-code-QR/releases/download/android-debug/qr-atelier-debug.apk)**. Le fichier `.apk` est disponible publiquement, sans compte GitHub ni build à ouvrir.
+2. Ouvrez le fichier sur votre téléphone Android 7 ou supérieur et autorisez l’installation depuis cette source dans les réglages Android.
 
-> **Version de test :** cet APK debug est signé pour être testé, pas pour être publié sur le Play Store. Les artefacts GitHub sont conservés 30 jours. L’installation, le partage système et le rendu des icônes restent à valider sur un appareil physique. Pour une publication officielle, une version signée et un fichier AAB seront nécessaires.
+> **Version de test :** cet APK debug est signé pour être testé, pas pour être publié sur le Play Store. Le téléchargement passe par une **Release publique**, et non par un artefact Actions temporaire. L’installation, le partage système et le rendu des icônes restent à valider sur un appareil physique. Pour une publication officielle, une version signée et un fichier AAB seront nécessaires.
 >
 > **Conflit de signature :** les runners GitHub utilisent une clé debug temporaire. Si Android refuse le nouveau build, désinstallez l’ancienne version debug puis réessayez.
 
@@ -90,6 +89,11 @@ L’historique est enregistré uniquement sur l’appareil, et seulement lorsque
 <details>
   <summary><strong>Le site fonctionne-t-il hors ligne ?</strong></summary>
   Oui, après une première visite. Sur un navigateur compatible, vous pouvez aussi l’installer comme PWA depuis son menu.
+</details>
+
+<details>
+  <summary><strong>Le lien de téléchargement Android expire-t-il ?</strong></summary>
+  Il ne dépend pas de la rétention temporaire des artefacts Actions. Le lien de Release reste valide tant que la Release est conservée ; le fichier APK peut être remplacé lors d’un nouveau build debug, mais son adresse reste la même.
 </details>
 
 <details>
@@ -134,7 +138,7 @@ L’APK local est créé dans `android/app/build/outputs/apk/debug/app-debug.apk
 ### Déploiement
 
 - `.github/workflows/deploy.yml` publie le site sur **GitHub Pages** depuis `main`.
-- `.github/workflows/android.yml` compile et vérifie l’**APK debug**, puis publie l’artefact `qr-atelier-debug-apk` pendant 30 jours.
+- `.github/workflows/android.yml` compile et vérifie l’**APK debug**, puis met à jour la Release publique `android-debug` avec `qr-atelier-debug.apk`. L’artefact Actions ne sert qu’au transfert entre les jobs et expire après 1 jour ; le lien de Release est celui à partager.
 - `capacitor.config.json` contient l’identifiant Android provisoire `fr.qratelier.app`.
 - Les captures de ce README sont dans `docs/images/` ; leur source visuelle est dans `assets/logo.svg`.
 

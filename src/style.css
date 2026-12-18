@@ -379,9 +379,10 @@ select {
 
 .hero-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 26px;
+  gap: 18px 26px;
   margin-top: 30px;
 }
 
@@ -1976,7 +1977,7 @@ select:focus {
   }
 
   .history-empty .text-link {
-    width: 100%;
+    width: calc(100% - 74px);
     margin: 4px 0 0 74px;
   }
 
@@ -2210,6 +2211,7 @@ select:focus {
   }
 
   .history-empty .text-link {
+    width: 100%;
     margin-left: 0;
   }
 

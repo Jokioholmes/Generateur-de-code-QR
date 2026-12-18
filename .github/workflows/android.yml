@@ -85,9 +85,51 @@ jobs:
           mkdir -p artifacts
           cp android/app/build/outputs/apk/debug/app-debug.apk artifacts/qr-atelier-debug.apk
 
-      - name: Upload debug APK
+      - name: Upload debug APK for the release job
         uses: actions/upload-artifact@v4
         with:
           name: qr-atelier-debug-apk
           path: artifacts/qr-atelier-debug.apk
-          retention-days: 30
+          # This artifact only transfers the APK between jobs. The public
+          # download is stored in the GitHub Release created below.
+          retention-days: 1
+
+  publish-release:
+    name: Publish public APK release
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Download debug APK
+        uses: actions/download-artifact@v8
+        with:
+          name: qr-atelier-debug-apk
+          path: release
+
+      - name: Create or update the public release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          TAG="android-debug"
+          APK="release/qr-atelier-debug.apk"
+          TITLE="QR Atelier — APK Android debug"
+          NOTES="APK debug de QR Atelier. Build ${GITHUB_RUN_ID}, révision ${GITHUB_SHA}. Package fr.qratelier.app, Android 7+. Version de test, non destinée au Play Store."
+          test -s "$APK"
+
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES" --prerelease
+          else
+            gh release create "$TAG" "$APK" --target "$GITHUB_SHA" --title "$TITLE" --notes "$NOTES" --prerelease
+          fi
+
+          ASSET_SIZE="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" --jq '.assets[] | select(.name == "qr-atelier-debug.apk" and .state == "uploaded") | .size')"
+          test -n "$ASSET_SIZE"
+          test "$ASSET_SIZE" -gt 0
+          echo "Release: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}"
+          echo "Direct APK: https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/qr-atelier-debug.apk"
