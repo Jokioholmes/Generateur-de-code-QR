@@ -286,6 +286,7 @@ select {
 
 .hero {
   position: relative;
+  overflow: hidden;
   isolation: isolate;
   padding-top: 78px;
   padding-bottom: 66px;

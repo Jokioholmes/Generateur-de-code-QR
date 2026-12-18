@@ -1,103 +1,143 @@
 # QR Atelier
 
-Une application de génération de QR codes, pensée pour être simple, privée et agréable à utiliser. Le même code alimente **le site web/PWA** et **l’application Android Capacitor**, sans serveur applicatif.
+### Vos idées, en un scan.
 
-**Site en ligne :** https://jokioholmes.github.io/Generateur-de-code-QR/
+**QR Atelier transforme un lien, un message, un réseau Wi‑Fi ou une fiche contact en QR code personnalisable.** L’application est disponible sur le web et sur Android, sans compte à créer.
 
-## Fonctionnalités
+**[Ouvrir le site](https://jokioholmes.github.io/Generateur-de-code-QR/)** · **[Voir les builds Android](https://github.com/Jokioholmes/Generateur-de-code-QR/actions/workflows/android.yml)** · **[Voir le code](https://github.com/Jokioholmes/Generateur-de-code-QR)**
 
-- QR codes pour **lien**, **texte**, **Wi‑Fi** et **contact (vCard)** ;
-- aperçu en direct, couleurs, palette, modules classiques ou arrondis ;
-- marge de sécurité et niveau de correction d’erreur réglables ;
-- avertissement lorsque le contraste est insuffisant ;
-- export **PNG** en 512, 1024 ou 2048 px et export **SVG** vectoriel ;
-- téléchargement dans le navigateur, ou feuille de partage Android dans l’APK ;
-- copie de l’image dans le presse-papiers lorsque le navigateur l’autorise ;
-- collection locale de 12 créations, avec restauration et suppression ;
-- interface responsive, navigation clavier et respect de `prefers-reduced-motion` ;
-- site hors ligne après la première visite grâce au service worker ;
-- application Android avec les ressources web embarquées, donc utilisable hors ligne.
+<p align="center">
+  <img src="docs/images/qr-atelier-hero.png" alt="Page d’accueil de QR Atelier sur ordinateur" width="1100">
+</p>
 
-Aucune donnée de création n’est envoyée à un serveur. L’historique est enregistré uniquement dans le stockage local du navigateur ou de la WebView, après un clic explicite sur **Enregistrer**. Comme pour tout stockage local, évitez d’y conserver des mots de passe sensibles sur un appareil partagé.
+<p align="center"><em>La même interface est disponible sur ordinateur, mobile et dans l’application Android.</em></p>
 
-## Développement web local
+## Deux façons de l’utiliser
+
+| Sur le web | Sur Android |
+| --- | --- |
+| Ouvrez le site dans votre navigateur, créez votre QR code et téléchargez-le immédiatement. | Installez l’APK pour retrouver QR Atelier comme une application, avec son icône et ses exports via le menu de partage Android. |
+| Vous pouvez aussi l’ajouter à votre écran d’accueil comme PWA. | L’interface et le générateur sont embarqués dans l’application. |
+
+## Ce que vous pouvez créer
+
+| Format | Exemple d’utilisation |
+| --- | --- |
+| **Lien** | Partager un site, un portfolio, une vidéo ou une page de réservation. |
+| **Texte** | Transmettre une adresse, un message ou une information courte sans retaper au clavier. |
+| **Wi‑Fi** | Permettre à vos invités de rejoindre votre réseau en scannant un code. |
+| **Contact** | Partager une fiche vCard avec nom, organisation, téléphone et e‑mail. |
+
+## Simple à créer, facile à personnaliser
+
+<p align="center">
+  <img src="docs/images/qr-atelier-generateur.png" alt="Générateur QR Atelier avec aperçu en direct et options d’export" width="1100">
+</p>
+
+- **Aperçu en direct** : chaque modification est visible immédiatement.
+- **Couleurs et palettes** : adaptez le code à votre identité visuelle.
+- **Modules classiques ou arrondis** : les motifs fonctionnels restent préservés pour faciliter la lecture.
+- **Réglages de scan** : marge de sécurité et niveau de correction d’erreur ajustables.
+- **Alerte de contraste** : un avertissement apparaît si les couleurs risquent de gêner le scan.
+
+<p align="center">
+  <img src="docs/images/qr-atelier-personnalisation.png" alt="Exemple de QR code texte violet avec modules arrondis" width="1100">
+</p>
+
+## Exportez et partagez
+
+Choisissez le format qui correspond à votre usage :
+
+- **PNG** en 512, 1024 ou 2048 × 2048 pixels pour le web et les documents ;
+- **SVG** vectoriel pour une affiche ou une impression nette à toutes les tailles ;
+- **Copie dans le presse-papiers** lorsque le navigateur l’autorise ;
+- **Partage Android** pour enregistrer le fichier dans Fichiers, l’envoyer par message ou l’ouvrir dans une autre application ;
+- **Collection locale** pour retrouver jusqu’à 12 créations sur le même appareil.
+
+<p align="center">
+  <img src="docs/images/qr-atelier-mobile-apercu.png" alt="Aperçu et boutons d’export de QR Atelier sur mobile" width="360">
+</p>
+
+## Vos données restent vos données
+
+La génération du QR code se fait **dans votre navigateur ou dans la WebView Android**. Le contenu n’est pas envoyé à un serveur applicatif et l’application ne demande pas de compte.
+
+L’historique est enregistré uniquement sur l’appareil, et seulement lorsque vous cliquez sur **Enregistrer**. Sur un appareil partagé, évitez de conserver des mots de passe Wi‑Fi ou des informations sensibles dans cette collection.
+
+## Installer l’application Android
+
+1. Ouvrez **[les builds Android](https://github.com/Jokioholmes/Generateur-de-code-QR/actions/workflows/android.yml)** et sélectionnez le dernier run réussi.
+2. Dans **Artifacts**, téléchargez **`qr-atelier-debug-apk`**, puis extrayez le fichier `.apk` de l’archive.
+3. Transférez-le sur votre téléphone et autorisez l’installation depuis cette source dans les réglages Android.
+
+> **Version de test :** cet APK debug est signé pour être testé, pas pour être publié sur le Play Store. Les artefacts GitHub sont conservés 30 jours. L’installation, le partage système et le rendu des icônes restent à valider sur un appareil physique. Pour une publication officielle, une version signée et un fichier AAB seront nécessaires.
+>
+> **Conflit de signature :** les runners GitHub utilisent une clé debug temporaire. Si Android refuse le nouveau build, désinstallez l’ancienne version debug puis réessayez.
+
+## En trois étapes
+
+1. **Choisissez** le type de contenu.
+2. **Personnalisez** le QR code et vérifiez l’aperçu.
+3. **Scannez le fichier exporté** avec un vrai téléphone avant de le partager ou de l’imprimer.
+
+## Questions fréquentes
+
+<details>
+  <summary><strong>Dois-je créer un compte ?</strong></summary>
+  Non. Le générateur est utilisable directement, sans inscription.
+</details>
+
+<details>
+  <summary><strong>Le site fonctionne-t-il hors ligne ?</strong></summary>
+  Oui, après une première visite. Sur un navigateur compatible, vous pouvez aussi l’installer comme PWA depuis son menu.
+</details>
+
+<details>
+  <summary><strong>Puis-je imprimer mes QR codes ?</strong></summary>
+  Oui. Privilégiez le SVG ou le PNG 2048 × 2048, gardez une marge blanche autour du code et faites un test d’impression.
+</details>
+
+---
+
+<details>
+  <summary><strong>Pour les développeurs — stack, commandes et déploiement</strong></summary>
+
+### Stack
+
+- **Web :** HTML, CSS, JavaScript, Vite et `qrcode`.
+- **PWA :** manifeste, icônes et service worker avec précache des assets Vite.
+- **Android :** Capacitor 8, plugins Filesystem et Share, Gradle et SDK Android 36.
+- **Validation :** tests Node.js, contrôles HTML/CSS et Chromium, build Android avec vérifications `apksigner`/`aapt`.
+
+### Développement web
 
 Prérequis : Node.js 22+ et npm.
 
 ```bash
 npm ci
 npm run dev
-```
-
-Le serveur Vite est accessible sur le port 5173. Pour tester le build de production :
-
-```bash
 npm test
 npm run build
-npm run preview
 ```
 
-## Déploiement du site sur GitHub Pages
+### Développement Android local
 
-Le workflow `.github/workflows/deploy.yml` installe les dépendances, lance les tests, compile le site et publie `dist/` avec GitHub Actions. Il est indépendant du workflow Android.
-
-1. Pousser le projet sur la branche `main`.
-2. Dans **Settings → Pages**, choisir **GitHub Actions** comme source.
-3. Relancer le workflow **Deploy QR Atelier to GitHub Pages** si nécessaire.
-
-L’URL est de la forme `https://<utilisateur>.github.io/<depot>/`. Les chemins de l’application sont relatifs (`base: './'` dans Vite), donc le sous-dossier du dépôt est pris en charge.
-
-## Application Android en plus du site
-
-Le dossier `android/` contient le projet Capacitor. Il emballe le même build `dist/` que le site ; il ne remplace pas la PWA et ne modifie pas son déploiement.
-
-### Construire l’APK avec GitHub Actions
-
-Aucun SDK Android local n’est nécessaire :
-
-1. Pousser les fichiers du projet ou ouvrir **Actions → Build Android debug APK → Run workflow**.
-2. Ouvrir l’exécution du workflow.
-3. Télécharger l’artefact **`qr-atelier-debug-apk`** dans la section **Artifacts**.
-
-Le workflow installe Node.js 22, Java 21 et le SDK Android 36, lance les tests web et Android, puis compile l’APK. L’artefact est conservé 30 jours.
-
-### Construire localement
-
-Prérequis supplémentaires : JDK 21, SDK Android 36 et les outils de ligne de commande Android.
+Prérequis supplémentaires : JDK 21 et SDK Android 36.
 
 ```bash
-npm ci
 npm run android:build
-```
-
-L’APK sera créé dans `android/app/build/outputs/apk/debug/app-debug.apk`. Pour ouvrir le projet dans Android Studio :
-
-```bash
 npm run android:open
 ```
 
-### Installer et publier
+L’APK local est créé dans `android/app/build/outputs/apk/debug/app-debug.apk`.
 
-L’APK **debug** est signé pour les tests et peut être installé en autorisant les sources inconnues sur Android. Il n’est pas destiné au Play Store. Comme les runners GitHub utilisent une clé debug temporaire, Android peut demander de désinstaller une version debug précédente avant d’installer un nouveau build.
+### Déploiement
 
-Pour une publication officielle, changer si nécessaire `appId` dans `capacitor.config.json`, incrémenter `versionCode`/`versionName` dans `android/app/build.gradle`, puis configurer une clé de signature **localement ou via des secrets CI**. Ne jamais committer le keystore ni ses mots de passe. Le Play Store attend normalement un **AAB signé** (`bundleRelease`), pas l’APK debug.
+- `.github/workflows/deploy.yml` publie le site sur **GitHub Pages** depuis `main`.
+- `.github/workflows/android.yml` compile et vérifie l’**APK debug**, puis publie l’artefact `qr-atelier-debug-apk` pendant 30 jours.
+- `capacitor.config.json` contient l’identifiant Android provisoire `fr.qratelier.app`.
+- Les captures de ce README sont dans `docs/images/` ; leur source visuelle est dans `assets/logo.svg`.
 
-## Structure
+Pour une release Android, configurez une clé de signature localement ou via des secrets CI, incrémentez `versionCode`/`versionName` et générez un AAB signé. Ne committez jamais le keystore ni ses mots de passe.
 
-```text
-index.html                 Interface et icônes SVG
-public/                    Manifeste, icônes PWA et service worker
-src/main.js                Interactions, exports et stockage local
-src/qr-renderer.js         Matrice QR, rendu Canvas et SVG
-src/qr-utils.js            Payloads, validation et contraste
-src/style.css              Design responsive
-assets/logo.svg            Source de l’icône et du splash screen
-capacitor.config.json      Configuration de l’application native
-android/                   Projet Android Capacitor
-tests/                     Tests des formats et utilitaires
-.github/workflows/         Déploiement Pages et compilation APK
-```
-
-## Confidentialité et bon usage
-
-Le générateur ne fait aucun appel réseau pour créer un QR code. Pour garantir un bon scan, privilégiez un code foncé sur fond clair, conservez la marge et testez le fichier exporté avec un vrai appareil avant impression.
+</details>
