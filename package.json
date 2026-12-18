@@ -1,0 +1,19 @@
+{
+  "name": "qr-atelier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Un générateur de QR codes privé, personnalisable et installable.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "vite": "^6.1.0"
+  }
+}
