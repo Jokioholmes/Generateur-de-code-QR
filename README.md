@@ -10,7 +10,7 @@
   <img src="docs/images/qr-atelier-hero.png" alt="Page d’accueil de QR Atelier sur ordinateur" width="1100">
 </p>
 
-<p align="center"><em>La même interface est disponible sur ordinateur, mobile et dans l’application Android.</em></p>
+<p align="center"><em>La même interface est disponible sur ordinateur et dans l’application Android.</em></p>
 
 ## Deux façons de l’utiliser
 
