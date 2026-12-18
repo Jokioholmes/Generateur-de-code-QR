@@ -5,3 +5,13 @@ dist/
 .DS_Store
 playwright-report/
 test-results/
+
+# Capacitor / Android generated files
+android/.gradle/
+android/**/build/
+android/local.properties
+android/app/src/main/assets/public/
+
+# Local APK downloads and build artifacts
+downloads/
+artifacts/
