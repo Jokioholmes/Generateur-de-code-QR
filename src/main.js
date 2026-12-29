@@ -7,9 +7,9 @@ import {
   safeFilename,
 } from './qr-utils.js';
 import { createQrSvg, renderQrCanvas } from './qr-renderer.js';
+import { addItem, loadHistory, saveHistory, MAX_ITEMS, WARN_AT } from './history.js';
+import { canvasToBlob, deliverFile } from './export.js';
 
-const STORAGE_KEY = 'qr-atelier-history-v1';
-const MAX_HISTORY_ITEMS = 12;
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 
@@ -203,51 +203,8 @@ function showToast(text, isError = false) {
   }, 3600);
 }
 
-function blobToBase64(blob) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = () => reject(reader.error || new Error('Le fichier n’a pas pu être lu.'));
-    reader.onload = () => {
-      const result = String(reader.result || '');
-      resolve(result.slice(result.indexOf(',') + 1));
-    };
-    reader.readAsDataURL(blob);
-  });
-}
-
-async function triggerDownload(blob, extension) {
-  const filename = `${safeFilename(currentLabel)}-qr.${extension}`;
-
-  if (isNativeShell) {
-    // Android WebViews do not consistently honor blob downloads. Write to the
-    // app cache and let the user save or share through the native share sheet.
-    const [{ Filesystem, Directory }, { Share }] = await Promise.all([
-      import('@capacitor/filesystem'),
-      import('@capacitor/share'),
-    ]);
-    const writtenFile = await Filesystem.writeFile({
-      path: filename,
-      data: await blobToBase64(blob),
-      directory: Directory.Cache,
-    });
-    await Share.share({
-      title: 'QR Atelier',
-      text: 'Votre QR code est prêt.',
-      url: writtenFile.uri,
-      dialogTitle: 'Enregistrer ou partager le QR code',
-    });
-    return true;
-  }
-
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = filename;
-  document.body.append(anchor);
-  anchor.click();
-  anchor.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1500);
-  return false;
+function triggerDownload(blob, extension) {
+  return deliverFile(blob, `${safeFilename(currentLabel)}-qr.${extension}`, isNativeShell);
 }
 
 function makeExportCanvas() {
@@ -255,15 +212,6 @@ function makeExportCanvas() {
   const pixelSize = Number($('#export-size').value);
   renderQrCanvas(exportCanvas, currentPayload, { ...currentOptions, pixelSize });
   return exportCanvas;
-}
-
-function canvasToBlob(exportCanvas) {
-  return new Promise((resolve, reject) => {
-    exportCanvas.toBlob((blob) => {
-      if (blob) resolve(blob);
-      else reject(new Error('Le fichier image n’a pas pu être créé.'));
-    }, 'image/png');
-  });
 }
 
 async function downloadPng() {
@@ -316,33 +264,10 @@ async function copyImage() {
   }
 }
 
-function loadHistory() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter((item) => item
-      && typeof item.id === 'string'
-      && CONTENT_TYPES[item.type]
-      && typeof item.payload === 'string'
-      && item.payload.length > 0
-      && item.payload.length <= 4096
-      && item.values
-      && typeof item.values === 'object'
-      && item.options
-      && typeof item.options === 'object').slice(0, MAX_HISTORY_ITEMS);
-  } catch {
-    return [];
-  }
-}
-
 function persistHistory() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedItems));
-    return true;
-  } catch {
-    showToast('Le stockage local est indisponible. Pensez à télécharger vos créations.', true);
-    return false;
-  }
+  const saved = saveHistory(savedItems);
+  if (!saved) showToast('Le stockage local est indisponible. Pensez à télécharger vos créations.', true);
+  return saved;
 }
 
 function formatHistoryDate(value) {
@@ -418,14 +343,6 @@ function saveCurrentItem() {
   if (!renderPreview()) return;
   const values = getValues();
   const options = getOptions();
-  const duplicate = savedItems.some((item) => item.payload === currentPayload
-    && item.type === activeType
-    && JSON.stringify(item.options) === JSON.stringify(options));
-  if (duplicate) {
-    showToast('Ce QR code est déjà dans votre collection.');
-    return;
-  }
-
   const item = {
     id: globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`,
     type: activeType,
@@ -435,10 +352,21 @@ function saveCurrentItem() {
     options,
     createdAt: new Date().toISOString(),
   };
-  savedItems = [item, ...savedItems].slice(0, MAX_HISTORY_ITEMS);
-  persistHistory();
+  const { items, status } = addItem(savedItems, item);
+  if (status === 'duplicate') {
+    showToast('Ce QR code est déjà dans votre collection.');
+    return;
+  }
+  if (status === 'full') {
+    showToast(`Collection pleine (${MAX_ITEMS}). Supprimez un QR code pour en ajouter un.`, true);
+    return;
+  }
+  savedItems = items;
+  if (!persistHistory()) return;
   renderHistory();
-  showToast('QR code enregistré sur cet appareil.');
+  showToast(items.length >= WARN_AT
+    ? `QR code enregistré. ${items.length} sur ${MAX_ITEMS} places utilisées.`
+    : 'QR code enregistré sur cet appareil.');
 }
 
 function setFieldValue(selector, value) {

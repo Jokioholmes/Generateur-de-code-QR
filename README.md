@@ -52,7 +52,7 @@ Choisissez le format qui correspond à votre usage :
 - **SVG** vectoriel pour une affiche ou une impression nette à toutes les tailles ;
 - **Copie dans le presse-papiers** lorsque le navigateur l’autorise ;
 - **Partage Android** pour enregistrer le fichier dans Fichiers, l’envoyer par message ou l’ouvrir dans une autre application ;
-- **Collection locale** pour retrouver jusqu’à 12 créations sur le même appareil.
+- **Collection locale** pour retrouver jusqu’à 50 créations sur le même appareil.
 
 <p align="center">
   <img src="docs/images/qr-atelier-mobile-apercu.png" alt="Aperçu et boutons d’export de QR Atelier sur mobile" width="360">
