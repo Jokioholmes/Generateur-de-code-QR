@@ -3,6 +3,7 @@ import '@fontsource/instrument-sans/latin-600.css';
 import '@fontsource/bricolage-grotesque/latin-700.css';
 import './style.css';
 import './atelier.css';
+import { colorName, markSelected, setupColorPickers } from './colors.js';
 import {
   CONTENT_TYPES,
   buildPayload,
@@ -99,9 +100,14 @@ function showScanability(level) {
   if (level === 'blocked') setActionAvailability(false);
 }
 
+setupColorPickers();
+
 function updateColorUI() {
-  $('#foreground-value').textContent = $('#foreground').value.toUpperCase();
-  $('#background-value').textContent = $('#background').value.toUpperCase();
+  for (const id of ['foreground', 'background']) {
+    const { value } = $(`#${id}`);
+    $(`#${id}-value`).textContent = colorName(value);
+    markSelected(id, value);
+  }
   const foreground = $('#foreground').value.toLowerCase();
   const background = $('#background').value.toLowerCase();
   $$('.preset').forEach((preset) => {
