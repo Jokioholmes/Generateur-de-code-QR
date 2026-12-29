@@ -135,6 +135,14 @@ export function contrastRatio(first, second) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
+// Sous 3:1 la plupart des lecteurs échouent ; un code clair sur fond sombre n'est pas toujours lu.
+export function scanability(foreground, background) {
+  const ratio = contrastRatio(foreground, background);
+  if (ratio < 3) return 'blocked';
+  const inverted = contrastRatio(foreground, '#000000') > contrastRatio(background, '#000000');
+  return ratio < 4.5 || inverted ? 'warn' : 'ok';
+}
+
 export function safeFilename(value) {
   const filename = String(value ?? '')
     .normalize('NFD')

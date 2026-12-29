@@ -1,10 +1,14 @@
+import '@fontsource/instrument-sans/latin-400.css';
+import '@fontsource/instrument-sans/latin-600.css';
+import '@fontsource/bricolage-grotesque/latin-700.css';
 import './style.css';
+import './atelier.css';
 import {
   CONTENT_TYPES,
   buildPayload,
   contentLabel,
-  contrastRatio,
   safeFilename,
+  scanability,
 } from './qr-utils.js';
 import { createQrSvg, renderQrCanvas } from './qr-renderer.js';
 import { addItem, loadHistory, saveHistory, MAX_ITEMS, WARN_AT } from './history.js';
@@ -85,6 +89,16 @@ function setActionAvailability(isAvailable) {
   });
 }
 
+function showScanability(level) {
+  contrastWarning.hidden = level === 'ok';
+  contrastWarning.classList.toggle('is-blocked', level === 'blocked');
+  contrastWarning.querySelector('span').textContent = level === 'blocked'
+    ? 'Ce code ne se scannerait pas. Choisissez des couleurs plus contrastées.'
+    : 'Lecture incertaine : préférez un code foncé sur un fond clair.';
+  $('#fix-colors').hidden = level !== 'blocked';
+  if (level === 'blocked') setActionAvailability(false);
+}
+
 function updateColorUI() {
   $('#foreground-value').textContent = $('#foreground').value.toUpperCase();
   $('#background-value').textContent = $('#background').value.toUpperCase();
@@ -150,8 +164,7 @@ function renderPreview() {
     $('#preview-label').title = currentLabel;
     $('#preview-meta').textContent = `${qr.modules.size} × ${qr.modules.size} modules`;
     canvas.setAttribute('aria-label', `Aperçu du QR code de type ${CONTENT_TYPES[activeType]}`);
-    const ratio = contrastRatio(options.foreground, options.background);
-    contrastWarning.hidden = ratio >= 4.5;
+    showScanability(scanability(options.foreground, options.background));
   } catch (error) {
     currentPayload = '';
     currentOptions = null;
@@ -160,7 +173,7 @@ function renderPreview() {
     placeholder.hidden = false;
     message.textContent = error instanceof Error ? error.message : 'Impossible de créer ce QR code.';
     message.hidden = false;
-    contrastWarning.hidden = true;
+    showScanability('ok');
     setActionAvailability(false);
     $('#preview-label').textContent = CONTENT_TYPES[activeType] || 'QR code';
     $('#preview-label').removeAttribute('title');
@@ -226,7 +239,7 @@ async function downloadPng() {
   } catch (error) {
     showToast(error.message || 'Le téléchargement a échoué. Réessayez.', true);
   } finally {
-    downloadPngButton.disabled = false;
+    downloadPngButton.disabled = contrastWarning.classList.contains('is-blocked');
   }
 }
 
@@ -260,7 +273,7 @@ async function copyImage() {
   } catch {
     showToast('Le navigateur a bloqué la copie. Utilisez le téléchargement PNG.', true);
   } finally {
-    copyButton.disabled = false;
+    copyButton.disabled = contrastWarning.classList.contains('is-blocked');
   }
 }
 
@@ -469,6 +482,15 @@ downloadSvgButton.addEventListener('click', downloadSvg);
 copyButton.addEventListener('click', copyImage);
 saveButton.addEventListener('click', saveCurrentItem);
 $('#reset-button').addEventListener('click', resetGenerator);
+$('#fix-colors').addEventListener('click', () => {
+  document.querySelector('.preset').click();
+  $('#foreground').focus();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !mainNav.classList.contains('is-open')) return;
+  menuToggle.click();
+  menuToggle.focus();
+});
 clearHistoryButton.addEventListener('click', () => {
   if (window.confirm('Effacer tous les QR codes enregistrés sur cet appareil ?')) {
     savedItems = [];
@@ -494,6 +516,7 @@ mainNav.addEventListener('click', (event) => {
 document.addEventListener('click', (event) => {
   if (!event.target.closest('.header-inner') && mainNav.classList.contains('is-open')) {
     menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Ouvrir le menu');
     mainNav.classList.remove('is-open');
   }
 });
