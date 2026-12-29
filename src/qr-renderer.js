@@ -21,7 +21,12 @@ function normalizedOptions(options = {}) {
 
 export function createQrModel(payload, options = {}) {
   const settings = normalizedOptions(options);
-  return QRCode.create(payload, { errorCorrectionLevel: settings.errorCorrection });
+  try {
+    return QRCode.create(payload, { errorCorrectionLevel: settings.errorCorrection });
+  } catch (error) {
+    if (!/too big/i.test(error.message)) throw error;
+    throw new Error('Ce contenu est trop long pour un QR code. Raccourcissez-le.');
+  }
 }
 
 function eachDarkModule(qr, callback) {
