@@ -54,3 +54,8 @@ h1, h2, h3 { font-family: var(--title); }
 /* Logo : la forme vient du pack, les couleurs du site. */
 .brand-symbol { height: 36px; width: auto; color: var(--ink); --logo-accent: var(--action); }
 .footer-brand .brand-symbol { color: #fff; --logo-accent: #8f7bff; }
+
+.wordmark { height: 24px; width: auto; color: var(--ink); }
+.footer-brand .wordmark { color: #fff; }
+.footer-right a.button { width: auto; height: auto; min-height: 44px; padding: 0 16px; display: inline-flex; gap: 8px; white-space: nowrap; font-size: 14px; }
+@media (max-width: 820px) { .footer-inner, .footer-right { flex-wrap: wrap; gap: 12px; } }
