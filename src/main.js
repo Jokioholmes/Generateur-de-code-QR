@@ -253,7 +253,7 @@ async function downloadSvg() {
     );
     showToast(openedNativeShare
       ? 'Fichier SVG prêt : utilisez le menu Android pour l’enregistrer ou le partager.'
-      : 'Votre QR code vectoriel SVG est prêt à être utilisé.');
+      : 'Votre QR code SVG est prêt à être utilisé.');
   } catch (error) {
     showToast(error.message || 'Le fichier SVG n’a pas pu être créé.', true);
   }
