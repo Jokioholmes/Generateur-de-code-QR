@@ -4,14 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Créez, personnalisez et téléchargez vos QR codes gratuitement. Un outil privé, sans inscription, qui fonctionne même hors ligne.">
-    <meta name="theme-color" content="#17233c">
+    <meta name="theme-color" content="#141b34">
     <meta name="color-scheme" content="light">
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="apple-touch-icon" href="./icons/icon-192.png">
     <link rel="manifest" href="./manifest.webmanifest">
     <title>QR Atelier — Vos idées, en un scan</title>
+  <style>
+.qra{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:16px;background:#f3f4f7;color:#141b34;pointer-events:none;font-family:'Bricolage Grotesque',system-ui,sans-serif;--logo-accent:#4b2fd6;animation:qra-out .2s .9s forwards}
+.qra svg{width:min(40vw,160px);overflow:visible}.qra .name{font-size:1.75rem;font-weight:700}
+.qra .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:qra-draw .5s cubic-bezier(.65,0,.35,1) forwards}
+.qra .tail{animation-duration:.25s;animation-delay:.4s}
+.qra .mod{opacity:0;transform-origin:128px 124px;animation:qra-in .25s .55s cubic-bezier(.23,1,.32,1) forwards}
+.qra .name{opacity:0;animation:qra-in .25s .6s cubic-bezier(.23,1,.32,1) forwards}
+@keyframes qra-draw{to{stroke-dashoffset:0}}@keyframes qra-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}@keyframes qra-out{to{opacity:0;visibility:hidden}}
+.splash-seen .qra,.qra.done{display:none}
+@media (prefers-reduced-motion:reduce){.qra{display:none}}
+</style>
+<script>try{if(sessionStorage.getItem('qra-splash'))document.documentElement.classList.add('splash-seen');sessionStorage.setItem('qra-splash','1')}catch{}</script>
   </head>
   <body>
+    <div class="qra" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 270" aria-hidden="true"><defs><mask id="qra-mr" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="280"><circle class="draw" cx="128" cy="124" r="66" fill="none" stroke="#fff" stroke-width="60" pathLength="1" transform="rotate(-90 128 124)"/></mask><mask id="qra-mt" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="300"><path class="draw tail" d="M118 208C150 205 165 225 185 240S225 250 250 230" fill="none" stroke="#fff" stroke-width="48" pathLength="1"/></mask></defs><path fill="currentColor" fill-rule="evenodd" d="M128 32a92 92 0 1 1 0 184a92 92 0 1 1 0-184ZM128 43C96 43 70 77 70 124S96 205 128 205S186 171 186 124S160 43 128 43Z" mask="url(#qra-mr)"/><path fill="currentColor" d="M122 208C148 206 164 214 184 230C200 243 220 248 242 236C228 256 200 262 176 250C154 238 142 218 122 213Z" mask="url(#qra-mt)"/><g class="mod"><rect x="111" y="107" width="34" height="34" rx="3" style="fill:var(--logo-accent,currentColor)"/></g></svg><span class="name" aria-hidden="true">QR Atelier</span></div>
     <svg class="svg-sprite" aria-hidden="true" width="0" height="0">
       <defs>
         <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.07 0l2-2a5 5 0 0 0-7.07-7.07l-1.15 1.15"/><path d="M14 11a5 5 0 0 0-7.07 0l-2 2A5 5 0 0 0 12 20.07l1.15-1.15"/></symbol>
@@ -48,9 +61,7 @@
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="./" aria-label="QR Atelier, retour à l’accueil">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32"><path d="M5 5h9v9H5zM18 5h9v9h-9zM5 18h9v9H5z" fill="currentColor"/><path d="M18 18h4v4h-4zM23 23h4v4h-4zM18 25h2v2h-2zM25 18h2v2h-2z" fill="currentColor"/></svg>
-          </span>
+          <svg class="brand-symbol" viewBox="30 28 216 232" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M128 32a92 92 0 1 1 0 184a92 92 0 1 1 0-184ZM128 43C96 43 70 77 70 124S96 205 128 205S186 171 186 124S160 43 128 43Z"/><path fill="currentColor" d="M122 208C148 206 164 214 184 230C200 243 220 248 242 236C228 256 200 262 176 250C154 238 142 218 122 213Z"/><rect x="111" y="107" width="34" height="34" rx="3" style="fill:var(--logo-accent,currentColor)"/></svg>
           <span class="brand-name">qr<span>atelier</span><b>.</b></span>
         </a>
         <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
@@ -202,7 +213,7 @@
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner"><a class="brand footer-brand" href="./" aria-label="QR Atelier, accueil"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 5h9v9H5zM18 5h9v9h-9zM5 18h9v9H5z" fill="currentColor"/><path d="M18 18h4v4h-4zM23 23h4v4h-4zM18 25h2v2h-2zM25 18h2v2h-2z" fill="currentColor"/></svg></span><span class="brand-name">qr<span>atelier</span><b>.</b></span></a><p>Des petites idées, de grands scans.</p><div class="footer-right"><a class="button button-outline" href="https://github.com/Jokioholmes/Generateur-de-code-QR/releases/download/android-debug/qr-atelier-debug.apk" title="APK debug pour Android 7 ou supérieur"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Télécharger l’APK Android</a><span>© <span id="year"></span> QR Atelier</span><a href="https://github.com/Jokioholmes/Generateur-de-code-QR" target="_blank" rel="noopener noreferrer" aria-label="Voir le projet sur GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></div></div>
+      <div class="container footer-inner"><a class="brand footer-brand" href="./" aria-label="QR Atelier, accueil"><svg class="brand-symbol" viewBox="30 28 216 232" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M128 32a92 92 0 1 1 0 184a92 92 0 1 1 0-184ZM128 43C96 43 70 77 70 124S96 205 128 205S186 171 186 124S160 43 128 43Z"/><path fill="currentColor" d="M122 208C148 206 164 214 184 230C200 243 220 248 242 236C228 256 200 262 176 250C154 238 142 218 122 213Z"/><rect x="111" y="107" width="34" height="34" rx="3" style="fill:var(--logo-accent,currentColor)"/></svg><span class="brand-name">qr<span>atelier</span><b>.</b></span></a><p>Des petites idées, de grands scans.</p><div class="footer-right"><a class="button button-outline" href="https://github.com/Jokioholmes/Generateur-de-code-QR/releases/download/android-debug/qr-atelier-debug.apk" title="APK debug pour Android 7 ou supérieur"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Télécharger l’APK Android</a><span>© <span id="year"></span> QR Atelier</span><a href="https://github.com/Jokioholmes/Generateur-de-code-QR" target="_blank" rel="noopener noreferrer" aria-label="Voir le projet sur GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></div></div>
     </footer>
     <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden><span class="toast-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span id="toast-message"></span></div>
     <script type="module" src="/src/main.js"></script>

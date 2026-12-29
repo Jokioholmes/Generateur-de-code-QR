@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <g fill="#dff88a">
-    <path d="M8 8h20v20H8zM36 8h20v20H36zM8 36h20v20H8z"/>
-    <path d="M36 36h9v9h-9zM45 45h11v11H45zM36 48h6v6h-6zM48 36h6v6h-6z"/>
-  </g>
-  <g fill="#17233c">
-    <path d="M14 14h8v8h-8zM42 14h8v8h-8zM14 42h8v8h-8z"/>
-  </g>
-  <g fill="#dff88a">
-    <path d="M17 17h2v2h-2zM45 17h2v2h-2zM17 45h2v2h-2z"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="0" fill="#141b34"/><g transform="translate(183.08413793103443 168.78344827586204) scale(2.383448275862069)" style="color:#fff;--logo-accent:#8f7bff"><path fill="currentColor" fill-rule="evenodd" d="M128 32a92 92 0 1 1 0 184a92 92 0 1 1 0-184ZM128 43C96 43 70 77 70 124S96 205 128 205S186 171 186 124S160 43 128 43Z"/><path fill="currentColor" d="M122 208C148 206 164 214 184 230C200 243 220 248 242 236C228 256 200 262 176 250C154 238 142 218 122 213Z"/><rect x="111" y="107" width="34" height="34" rx="3" style="fill:var(--logo-accent,currentColor)"/></g></svg>

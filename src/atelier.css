@@ -50,3 +50,7 @@ h1, h2, h3 { font-family: var(--title); }
   .toast { bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (max-height: 560px) { .preview-pane { position: static; } }
+
+/* Logo : la forme vient du pack, les couleurs du site. */
+.brand-symbol { height: 36px; width: auto; color: var(--ink); --logo-accent: var(--action); }
+.footer-brand .brand-symbol { color: #fff; --logo-accent: #8f7bff; }
