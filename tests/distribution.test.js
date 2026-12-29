@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+// Git sous Windows convertit les fins de ligne en CRLF : on les normalise avant de comparer.
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const workflow = read('.github/workflows/android.yml');
 
 test('le site et le README utilisent l’URL de la Release configurée dans le workflow', () => {
