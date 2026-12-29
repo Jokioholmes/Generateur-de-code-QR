@@ -4,14 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Créez, personnalisez et téléchargez vos QR codes gratuitement. Un outil privé, sans inscription, qui fonctionne même hors ligne.">
-    <meta name="theme-color" content="#17233c">
+    <meta name="theme-color" content="#141b34">
     <meta name="color-scheme" content="light">
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="apple-touch-icon" href="./icons/icon-192.png">
     <link rel="manifest" href="./manifest.webmanifest">
-    <title>QR Atelier — Vos idées, en un scan</title>
+    <title>QR Atelier : Vos idées, en un scan</title>
+  <style>
+.qra{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:16px;background:#f3f4f7;color:#141b34;font-family:'Bricolage Grotesque',system-ui,sans-serif;--logo-accent:#4b2fd6;animation:qra-out .35s 2.4s forwards}
+.qra svg{width:min(40vw,160px);overflow:visible}.qra .name{width:min(58vw,230px);height:auto}
+.qra .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:qra-draw 1.1s cubic-bezier(.65,0,.35,1) forwards}
+.qra .tail{animation-duration:.5s;animation-delay:.9s}
+.qra .mod{opacity:0;transform-origin:128px 124px;animation:qra-in .45s 1.3s cubic-bezier(.23,1,.32,1) forwards}
+.qra .name{opacity:0;animation:qra-in .5s 1.6s cubic-bezier(.23,1,.32,1) forwards}
+@keyframes qra-draw{to{stroke-dashoffset:0}}@keyframes qra-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}@keyframes qra-out{to{opacity:0;visibility:hidden}}
+.splash-seen .qra,.qra.done{display:none}
+@media (prefers-reduced-motion:reduce){.qra{display:none}}
+</style>
+<script>try{if(sessionStorage.getItem('qra-splash'))document.documentElement.classList.add('splash-seen');sessionStorage.setItem('qra-splash','1')}catch{}</script>
   </head>
   <body>
+    <div class="qra" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 270" aria-hidden="true"><defs><mask id="qra-mr" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="280"><circle class="draw" cx="128" cy="124" r="66" fill="none" stroke="#fff" stroke-width="60" pathLength="1" transform="rotate(-90 128 124)"/></mask><mask id="qra-mt" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="300"><path class="draw tail" d="M118 208C150 205 165 225 185 240S225 250 250 230" fill="none" stroke="#fff" stroke-width="48" pathLength="1"/></mask></defs><path fill="currentColor" fill-rule="evenodd" d="M128 32a92 92 0 1 1 0 184a92 92 0 1 1 0-184ZM128 43C96 43 70 77 70 124S96 205 128 205S186 171 186 124S160 43 128 43Z" mask="url(#qra-mr)"/><path fill="currentColor" d="M122 208C148 206 164 214 184 230C200 243 220 248 242 236C228 256 200 262 176 250C154 238 142 218 122 213Z" mask="url(#qra-mt)"/><g class="mod"><rect x="111" y="107" width="34" height="34" rx="3" style="fill:var(--logo-accent,currentColor)"/></g></svg><svg class="name" viewBox="20 -701 4434 926" aria-hidden="true"><path fill="currentColor" d="M335 18Q271 18 214 -5L170 57Q235 73 318 92Q402 110 483 127Q522 135 542 134Q561 134 577 124L604 107L612 118L561 173Q539 196 518 210Q497 225 471 225Q450 225 411 218Q372 212 324 202Q276 193 228 182Q180 172 141 164Q125 160 112 162Q99 165 87 178L75 190L63 181L189 -17Q116 -54 68 -132Q20 -211 20 -330Q20 -416 46 -481Q72 -546 117 -590Q162 -633 218 -656Q275 -678 335 -678Q396 -678 452 -656Q509 -635 554 -592Q598 -548 624 -482Q650 -417 650 -330Q650 -245 624 -180Q598 -114 554 -70Q509 -27 452 -4Q396 18 335 18ZM335 -3Q390 -3 424 -32Q458 -62 474 -134Q489 -205 489 -330Q489 -456 474 -528Q458 -599 424 -628Q390 -658 335 -658Q281 -658 247 -628Q213 -599 198 -528Q182 -456 182 -330Q182 -205 198 -134Q213 -62 247 -32Q281 -3 335 -3ZM692 0V-10L713 -17Q733 -24 739 -36Q745 -47 745 -68V-591Q745 -611 740 -622Q734 -634 715 -641L692 -650V-660H978Q1096 -660 1159 -616Q1222 -571 1222 -492Q1222 -448 1189 -404Q1156 -360 1085 -336L1224 -60Q1233 -43 1244 -32Q1256 -22 1275 -14L1288 -9V0H1109L961 -315H893V-68Q893 -49 899 -37Q905 -25 924 -19L948 -10V0ZM893 -335H941Q1013 -335 1045 -374Q1077 -412 1077 -488Q1077 -565 1047 -602Q1017 -640 946 -640H893ZM1494 0 1497 -10 1533 -20Q1573 -31 1591 -69L1895 -660H1976L2070 -70Q2074 -35 2108 -20L2134 -10L2132 0H1881L1884 -10L1906 -18Q1941 -31 1935 -66L1912 -227H1699L1615 -65Q1607 -49 1612 -37Q1617 -25 1633 -20L1664 -10L1662 0ZM1866 -551 1709 -247H1909ZM2319 15Q2288 15 2268 -2Q2247 -18 2247 -50Q2247 -70 2251 -94Q2255 -117 2260 -144L2329 -460H2246L2249 -472L2285 -476Q2313 -479 2334 -490Q2355 -501 2374 -521L2470 -618H2485L2457 -481H2566L2561 -460H2452L2383 -127Q2379 -108 2377 -94Q2375 -81 2375 -72Q2375 -62 2381 -56Q2387 -50 2394 -50Q2408 -50 2424 -62Q2440 -73 2464 -96L2476 -86Q2451 -49 2411 -17Q2371 15 2319 15ZM2737 15Q2662 15 2615 -34Q2568 -83 2568 -173Q2568 -237 2590 -295Q2612 -353 2652 -398Q2691 -444 2743 -470Q2795 -496 2856 -496Q2919 -496 2952 -468Q2986 -439 2986 -392Q2986 -353 2950 -315Q2913 -277 2847 -246Q2781 -216 2692 -200Q2693 -131 2722 -99Q2751 -67 2802 -67Q2845 -67 2881 -90Q2917 -114 2942 -146L2952 -139Q2932 -100 2900 -65Q2869 -30 2828 -8Q2787 15 2737 15ZM2849 -469Q2826 -469 2800 -449Q2773 -429 2750 -394Q2726 -360 2710 -316Q2695 -271 2692 -221Q2802 -251 2848 -300Q2895 -349 2895 -411Q2895 -441 2882 -455Q2869 -469 2849 -469ZM3091 15Q3058 15 3038 -2Q3019 -19 3019 -51Q3019 -69 3023 -94Q3027 -120 3035 -160L3092 -436Q3100 -474 3106 -505Q3111 -536 3118 -575Q3125 -615 3086 -629L3069 -635L3071 -645L3267 -701L3273 -694L3150 -114Q3147 -99 3145 -88Q3143 -76 3143 -68Q3143 -46 3162 -46Q3187 -46 3235 -91L3245 -83Q3220 -46 3182 -16Q3144 15 3091 15ZM3465 -552Q3437 -552 3416 -570Q3396 -589 3396 -620Q3396 -655 3420 -678Q3445 -700 3476 -700Q3506 -700 3525 -681Q3544 -662 3544 -632Q3544 -598 3520 -575Q3496 -552 3465 -552ZM3372 15Q3341 15 3321 -1Q3301 -17 3301 -48Q3301 -66 3305 -91Q3309 -116 3314 -141L3361 -366Q3370 -407 3332 -424L3316 -432L3317 -443L3505 -497L3515 -488L3437 -126Q3433 -108 3431 -96Q3429 -83 3429 -71Q3429 -49 3449 -49Q3464 -49 3479 -58Q3494 -68 3517 -90L3526 -81Q3501 -44 3462 -14Q3424 15 3372 15ZM3753 15Q3678 15 3631 -34Q3584 -83 3584 -173Q3584 -237 3606 -295Q3628 -353 3668 -398Q3707 -444 3759 -470Q3811 -496 3872 -496Q3935 -496 3968 -468Q4002 -439 4002 -392Q4002 -353 3966 -315Q3929 -277 3863 -246Q3797 -216 3708 -200Q3709 -131 3738 -99Q3767 -67 3818 -67Q3861 -67 3897 -90Q3933 -114 3958 -146L3968 -139Q3948 -100 3916 -65Q3885 -30 3844 -8Q3803 15 3753 15ZM3865 -469Q3842 -469 3816 -449Q3789 -429 3766 -394Q3742 -360 3726 -316Q3711 -271 3708 -221Q3818 -251 3864 -300Q3911 -349 3911 -411Q3911 -441 3898 -455Q3885 -469 3865 -469ZM4035 7 4025 0 4101 -366Q4106 -392 4098 -404Q4090 -417 4071 -425L4056 -432L4058 -442L4232 -497L4242 -488L4215 -323Q4236 -371 4264 -410Q4292 -449 4323 -472Q4354 -496 4385 -496Q4416 -496 4435 -480Q4454 -463 4454 -436Q4454 -408 4438 -390Q4421 -372 4393 -372Q4371 -372 4351 -384Q4331 -395 4312 -417Q4277 -391 4252 -350Q4227 -308 4206 -259L4196 -213Q4185 -160 4175 -107Q4165 -54 4155 0Z"/></svg></div>
     <svg class="svg-sprite" aria-hidden="true" width="0" height="0">
       <defs>
         <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.07 0l2-2a5 5 0 0 0-7.07-7.07l-1.15 1.15"/><path d="M14 11a5 5 0 0 0-7.07 0l-2 2A5 5 0 0 0 12 20.07l1.15-1.15"/></symbol>
@@ -48,10 +61,8 @@
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="./" aria-label="QR Atelier, retour à l’accueil">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32"><path d="M5 5h9v9H5zM18 5h9v9h-9zM5 18h9v9H5z" fill="currentColor"/><path d="M18 18h4v4h-4zM23 23h4v4h-4zM18 25h2v2h-2zM25 18h2v2h-2z" fill="currentColor"/></svg>
-          </span>
-          <span class="brand-name">qr<span>atelier</span><b>.</b></span>
+          <svg class="brand-symbol" viewBox="30 28 216 232" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M128 32a92 92 0 1 1 0 184a92 92 0 1 1 0-184ZM128 43C96 43 70 77 70 124S96 205 128 205S186 171 186 124S160 43 128 43Z"/><path fill="currentColor" d="M122 208C148 206 164 214 184 230C200 243 220 248 242 236C228 256 200 262 176 250C154 238 142 218 122 213Z"/><rect x="111" y="107" width="34" height="34" rx="3" style="fill:var(--logo-accent,currentColor)"/></svg>
+          <svg class="wordmark" viewBox="20 -701 4434 926" aria-hidden="true"><path fill="currentColor" d="M335 18Q271 18 214 -5L170 57Q235 73 318 92Q402 110 483 127Q522 135 542 134Q561 134 577 124L604 107L612 118L561 173Q539 196 518 210Q497 225 471 225Q450 225 411 218Q372 212 324 202Q276 193 228 182Q180 172 141 164Q125 160 112 162Q99 165 87 178L75 190L63 181L189 -17Q116 -54 68 -132Q20 -211 20 -330Q20 -416 46 -481Q72 -546 117 -590Q162 -633 218 -656Q275 -678 335 -678Q396 -678 452 -656Q509 -635 554 -592Q598 -548 624 -482Q650 -417 650 -330Q650 -245 624 -180Q598 -114 554 -70Q509 -27 452 -4Q396 18 335 18ZM335 -3Q390 -3 424 -32Q458 -62 474 -134Q489 -205 489 -330Q489 -456 474 -528Q458 -599 424 -628Q390 -658 335 -658Q281 -658 247 -628Q213 -599 198 -528Q182 -456 182 -330Q182 -205 198 -134Q213 -62 247 -32Q281 -3 335 -3ZM692 0V-10L713 -17Q733 -24 739 -36Q745 -47 745 -68V-591Q745 -611 740 -622Q734 -634 715 -641L692 -650V-660H978Q1096 -660 1159 -616Q1222 -571 1222 -492Q1222 -448 1189 -404Q1156 -360 1085 -336L1224 -60Q1233 -43 1244 -32Q1256 -22 1275 -14L1288 -9V0H1109L961 -315H893V-68Q893 -49 899 -37Q905 -25 924 -19L948 -10V0ZM893 -335H941Q1013 -335 1045 -374Q1077 -412 1077 -488Q1077 -565 1047 -602Q1017 -640 946 -640H893ZM1494 0 1497 -10 1533 -20Q1573 -31 1591 -69L1895 -660H1976L2070 -70Q2074 -35 2108 -20L2134 -10L2132 0H1881L1884 -10L1906 -18Q1941 -31 1935 -66L1912 -227H1699L1615 -65Q1607 -49 1612 -37Q1617 -25 1633 -20L1664 -10L1662 0ZM1866 -551 1709 -247H1909ZM2319 15Q2288 15 2268 -2Q2247 -18 2247 -50Q2247 -70 2251 -94Q2255 -117 2260 -144L2329 -460H2246L2249 -472L2285 -476Q2313 -479 2334 -490Q2355 -501 2374 -521L2470 -618H2485L2457 -481H2566L2561 -460H2452L2383 -127Q2379 -108 2377 -94Q2375 -81 2375 -72Q2375 -62 2381 -56Q2387 -50 2394 -50Q2408 -50 2424 -62Q2440 -73 2464 -96L2476 -86Q2451 -49 2411 -17Q2371 15 2319 15ZM2737 15Q2662 15 2615 -34Q2568 -83 2568 -173Q2568 -237 2590 -295Q2612 -353 2652 -398Q2691 -444 2743 -470Q2795 -496 2856 -496Q2919 -496 2952 -468Q2986 -439 2986 -392Q2986 -353 2950 -315Q2913 -277 2847 -246Q2781 -216 2692 -200Q2693 -131 2722 -99Q2751 -67 2802 -67Q2845 -67 2881 -90Q2917 -114 2942 -146L2952 -139Q2932 -100 2900 -65Q2869 -30 2828 -8Q2787 15 2737 15ZM2849 -469Q2826 -469 2800 -449Q2773 -429 2750 -394Q2726 -360 2710 -316Q2695 -271 2692 -221Q2802 -251 2848 -300Q2895 -349 2895 -411Q2895 -441 2882 -455Q2869 -469 2849 -469ZM3091 15Q3058 15 3038 -2Q3019 -19 3019 -51Q3019 -69 3023 -94Q3027 -120 3035 -160L3092 -436Q3100 -474 3106 -505Q3111 -536 3118 -575Q3125 -615 3086 -629L3069 -635L3071 -645L3267 -701L3273 -694L3150 -114Q3147 -99 3145 -88Q3143 -76 3143 -68Q3143 -46 3162 -46Q3187 -46 3235 -91L3245 -83Q3220 -46 3182 -16Q3144 15 3091 15ZM3465 -552Q3437 -552 3416 -570Q3396 -589 3396 -620Q3396 -655 3420 -678Q3445 -700 3476 -700Q3506 -700 3525 -681Q3544 -662 3544 -632Q3544 -598 3520 -575Q3496 -552 3465 -552ZM3372 15Q3341 15 3321 -1Q3301 -17 3301 -48Q3301 -66 3305 -91Q3309 -116 3314 -141L3361 -366Q3370 -407 3332 -424L3316 -432L3317 -443L3505 -497L3515 -488L3437 -126Q3433 -108 3431 -96Q3429 -83 3429 -71Q3429 -49 3449 -49Q3464 -49 3479 -58Q3494 -68 3517 -90L3526 -81Q3501 -44 3462 -14Q3424 15 3372 15ZM3753 15Q3678 15 3631 -34Q3584 -83 3584 -173Q3584 -237 3606 -295Q3628 -353 3668 -398Q3707 -444 3759 -470Q3811 -496 3872 -496Q3935 -496 3968 -468Q4002 -439 4002 -392Q4002 -353 3966 -315Q3929 -277 3863 -246Q3797 -216 3708 -200Q3709 -131 3738 -99Q3767 -67 3818 -67Q3861 -67 3897 -90Q3933 -114 3958 -146L3968 -139Q3948 -100 3916 -65Q3885 -30 3844 -8Q3803 15 3753 15ZM3865 -469Q3842 -469 3816 -449Q3789 -429 3766 -394Q3742 -360 3726 -316Q3711 -271 3708 -221Q3818 -251 3864 -300Q3911 -349 3911 -411Q3911 -441 3898 -455Q3885 -469 3865 -469ZM4035 7 4025 0 4101 -366Q4106 -392 4098 -404Q4090 -417 4071 -425L4056 -432L4058 -442L4232 -497L4242 -488L4215 -323Q4236 -371 4264 -410Q4292 -449 4323 -472Q4354 -496 4385 -496Q4416 -496 4435 -480Q4454 -463 4454 -436Q4454 -408 4438 -390Q4421 -372 4393 -372Q4371 -372 4351 -384Q4331 -395 4312 -417Q4277 -391 4252 -350Q4227 -308 4206 -259L4196 -213Q4185 -160 4175 -107Q4165 -54 4155 0Z"/></svg>
         </a>
         <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
           <a href="#createur">Créateur</a>
@@ -73,34 +84,22 @@
     </header>
 
     <main>
-      <section class="hero container" aria-labelledby="hero-title">
-        <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
-        <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
-        <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg> VOTRE IDÉE, EN UN SCAN</div>
-        <h1 id="hero-title">Le QR code,<br><span>sans détour.</span></h1>
-        <p class="hero-description">Créez quelque chose d’unique en quelques secondes.<br class="desktop-break"> Simple à faire. Agréable à scanner. Entièrement à vous.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#createur">Créer mon QR code <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="button button-outline" href="https://github.com/Jokioholmes/Generateur-de-code-QR/releases/download/android-debug/qr-atelier-debug.apk" title="APK debug pour Android 7 ou supérieur"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Télécharger l’APK Android</a>
-          <a class="text-link" href="#guide">Découvrir le guide <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
-        </div>
-        <div class="hero-assurances" role="group" aria-label="Les avantages du service">
-          <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Gratuit</span>
-          <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Sans inscription</span>
-          <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Sans limite</span>
-        </div>
-      </section>
-
-      <section class="workspace container" id="createur" aria-labelledby="workspace-title">
-        <div class="section-heading workspace-heading">
-          <div>
-            <span class="section-kicker">L’ATELIER</span>
-            <h2 id="workspace-title">À vous de jouer.</h2>
-          </div>
-          <p>Un aperçu en direct, à chaque changement.</p>
-        </div>
+      <section class="workspace container" id="createur" aria-labelledby="hero-title">
+        <div class="intro"><h1 id="hero-title">Votre QR code, prêt en quelques secondes.</h1><p>Gratuit, sans compte. Le contenu reste sur votre appareil.</p></div>
 
         <form class="generator-card" id="qr-form" novalidate>
+          <div class="preview-pane" aria-labelledby="preview-title">
+            <div class="preview-header"><div><span class="live-dot"></span><h3 id="preview-title">Aperçu en direct</h3></div></div>
+            <div class="qr-stage">
+              <div class="stage-decoration stage-decoration-top" aria-hidden="true"></div>
+              <div class="qr-paper" id="qr-paper"><canvas id="qr-canvas" width="700" height="700" role="img" aria-label="Aperçu du QR code généré"></canvas><div class="qr-placeholder" id="qr-placeholder" hidden><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Votre QR code<br>apparaîtra ici</span></div></div>
+              <div class="stage-decoration stage-decoration-bottom" aria-hidden="true"></div>
+            </div>
+            <div class="preview-caption"><span class="preview-type" id="preview-label">Lien</span><span id="preview-meta">Prêt à être scanné</span></div>
+            <div class="form-message" id="form-message" role="status" aria-live="polite" hidden></div>
+            <div class="contrast-warning" id="contrast-warning" role="status" hidden><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Contraste faible : augmentez la différence entre le code et le fond pour faciliter le scan.</span></div>
+            <button class="button ink-button" id="fix-colors" type="button" hidden>Revenir à l’encre sur blanc</button>
+          </div>
           <div class="editor-pane">
             <div class="step-heading">
               <span class="step-number">01</span>
@@ -117,7 +116,7 @@
             <div class="content-panels">
               <div class="type-panel" id="panel-link" role="tabpanel" aria-labelledby="tab-link" data-panel="link">
                 <label class="field-label" for="link-url">Adresse du site</label>
-                <div class="input-shell"><svg class="icon input-icon" aria-hidden="true"><use href="#i-link"/></svg><input id="link-url" name="url" type="text" inputmode="url" value="https://example.com" placeholder="https://votre-site.fr" autocomplete="url"></div>
+                <div class="input-shell"><svg class="icon input-icon" aria-hidden="true"><use href="#i-link"/></svg><input id="link-url" name="url" type="text" inputmode="url" placeholder="https://votre-site.fr" autocomplete="url"></div>
                 <p class="field-hint">Une page web, un portfolio, une vidéo… à vous de choisir.</p>
               </div>
               <div class="type-panel" id="panel-text" role="tabpanel" aria-labelledby="tab-text" data-panel="text" hidden>
@@ -135,12 +134,12 @@
               </div>
               <div class="type-panel" id="panel-contact" role="tabpanel" aria-labelledby="tab-contact" data-panel="contact" hidden>
                 <div class="field-grid">
-                  <div><label class="field-label" for="contact-name">Nom complet <span aria-hidden="true">*</span></label><input id="contact-name" name="name" type="text" placeholder="Camille Dupont" autocomplete="name"></div>
+                  <div><label class="field-label" for="contact-name">Nom complet <span aria-hidden="true">*</span></label><input id="contact-name" name="name" type="text" placeholder="AGLO Dossou" autocomplete="name"></div>
                   <div><label class="field-label" for="contact-organization">Organisation</label><input id="contact-organization" name="organization" type="text" placeholder="Studio, entreprise…" autocomplete="organization"></div>
                 </div>
                 <div class="field-grid">
-                  <div><label class="field-label" for="contact-phone">Téléphone</label><input id="contact-phone" name="phone" type="tel" placeholder="+33 6 12 34 56 78" autocomplete="tel"></div>
-                  <div><label class="field-label" for="contact-email">E‑mail</label><input id="contact-email" name="email" type="email" placeholder="camille@exemple.fr" autocomplete="email"></div>
+                  <div><label class="field-label" for="contact-phone">Téléphone</label><input id="contact-phone" name="phone" type="tel" placeholder="+228 92 34 00 00" autocomplete="tel"></div>
+                  <div><label class="field-label" for="contact-email">E‑mail</label><input id="contact-email" name="email" type="email" placeholder="mongmail.com" autocomplete="email"></div>
                 </div>
                 <p class="field-hint">Le scan ouvre une fiche contact prête à enregistrer.</p>
               </div>
@@ -166,21 +165,14 @@
             <div class="margin-field"><div class="label-row"><label class="field-label" for="margin">Marge de sécurité</label><output id="margin-value" for="margin">4 modules</output></div><input id="margin" name="margin" type="range" min="4" max="8" step="1" value="4"><div class="range-labels"><span>Compact</span><span>Confortable</span></div></div>
           </div>
 
-          <aside class="preview-pane" aria-labelledby="preview-title">
-            <div class="preview-header"><div><span class="live-dot"></span><h3 id="preview-title">Aperçu en direct</h3></div><button class="icon-button preview-reset" id="reset-button" type="button" aria-label="Réinitialiser le générateur" title="Réinitialiser"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></button></div>
-            <div class="qr-stage">
-              <div class="stage-decoration stage-decoration-top" aria-hidden="true"></div>
-              <div class="qr-paper" id="qr-paper"><canvas id="qr-canvas" width="700" height="700" role="img" aria-label="Aperçu du QR code généré"></canvas><div class="qr-placeholder" id="qr-placeholder" hidden><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Votre QR code<br>apparaîtra ici</span></div></div>
-              <div class="stage-decoration stage-decoration-bottom" aria-hidden="true"></div>
-            </div>
-            <div class="preview-caption"><span class="preview-type" id="preview-label">Lien</span><span id="preview-meta">Prêt à être scanné</span></div>
-            <div class="form-message" id="form-message" role="status" aria-live="polite" hidden></div>
-            <div class="contrast-warning" id="contrast-warning" role="status" hidden><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Contraste faible : augmentez la différence entre le code et le fond pour faciliter le scan.</span></div>
+          
+          <div class="export-panel">
             <div class="export-settings"><label for="export-size">Taille du fichier</label><div class="select-shell select-shell-dark"><select id="export-size" name="exportSize"><option value="512">512 × 512 px</option><option value="1024" selected>1024 × 1024 px</option><option value="2048">2048 × 2048 px</option></select><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></div></div>
             <div class="download-actions"><button class="button button-accent" id="download-png" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Télécharger le PNG</button><button class="button button-dark-outline" id="download-svg" type="button"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> SVG</button></div>
             <div class="secondary-actions"><button class="text-button" id="copy-button" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copier l’image</button><button class="text-button" id="save-button" type="button"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg> Enregistrer</button></div>
             <p class="privacy-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Généré dans votre navigateur.<br><strong>Vos données ne sont jamais envoyées.</strong></span></p>
-          </aside>
+            <button class="icon-button preview-reset" id="reset-button" type="button" aria-label="Réinitialiser le générateur" title="Réinitialiser"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg> Réinitialiser</button>
+          </div>
           <button class="sr-only" type="submit">Mettre à jour l’aperçu</button>
         </form>
         <div class="benefit-strip" role="group" aria-label="Caractéristiques">
@@ -221,7 +213,7 @@
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner"><a class="brand footer-brand" href="./" aria-label="QR Atelier, accueil"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 5h9v9H5zM18 5h9v9h-9zM5 18h9v9H5z" fill="currentColor"/><path d="M18 18h4v4h-4zM23 23h4v4h-4zM18 25h2v2h-2zM25 18h2v2h-2z" fill="currentColor"/></svg></span><span class="brand-name">qr<span>atelier</span><b>.</b></span></a><p>Des petites idées, de grands scans.</p><div class="footer-right"><span>© <span id="year"></span> QR Atelier</span><a href="https://github.com/Jokioholmes/Generateur-de-code-QR" target="_blank" rel="noopener noreferrer" aria-label="Voir le projet sur GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></div></div>
+      <div class="container footer-inner"><a class="brand footer-brand" href="./" aria-label="QR Atelier, accueil"><svg class="brand-symbol" viewBox="30 28 216 232" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M128 32a92 92 0 1 1 0 184a92 92 0 1 1 0-184ZM128 43C96 43 70 77 70 124S96 205 128 205S186 171 186 124S160 43 128 43Z"/><path fill="currentColor" d="M122 208C148 206 164 214 184 230C200 243 220 248 242 236C228 256 200 262 176 250C154 238 142 218 122 213Z"/><rect x="111" y="107" width="34" height="34" rx="3" style="fill:var(--logo-accent,currentColor)"/></svg><svg class="wordmark" viewBox="20 -701 4434 926" aria-hidden="true"><path fill="currentColor" d="M335 18Q271 18 214 -5L170 57Q235 73 318 92Q402 110 483 127Q522 135 542 134Q561 134 577 124L604 107L612 118L561 173Q539 196 518 210Q497 225 471 225Q450 225 411 218Q372 212 324 202Q276 193 228 182Q180 172 141 164Q125 160 112 162Q99 165 87 178L75 190L63 181L189 -17Q116 -54 68 -132Q20 -211 20 -330Q20 -416 46 -481Q72 -546 117 -590Q162 -633 218 -656Q275 -678 335 -678Q396 -678 452 -656Q509 -635 554 -592Q598 -548 624 -482Q650 -417 650 -330Q650 -245 624 -180Q598 -114 554 -70Q509 -27 452 -4Q396 18 335 18ZM335 -3Q390 -3 424 -32Q458 -62 474 -134Q489 -205 489 -330Q489 -456 474 -528Q458 -599 424 -628Q390 -658 335 -658Q281 -658 247 -628Q213 -599 198 -528Q182 -456 182 -330Q182 -205 198 -134Q213 -62 247 -32Q281 -3 335 -3ZM692 0V-10L713 -17Q733 -24 739 -36Q745 -47 745 -68V-591Q745 -611 740 -622Q734 -634 715 -641L692 -650V-660H978Q1096 -660 1159 -616Q1222 -571 1222 -492Q1222 -448 1189 -404Q1156 -360 1085 -336L1224 -60Q1233 -43 1244 -32Q1256 -22 1275 -14L1288 -9V0H1109L961 -315H893V-68Q893 -49 899 -37Q905 -25 924 -19L948 -10V0ZM893 -335H941Q1013 -335 1045 -374Q1077 -412 1077 -488Q1077 -565 1047 -602Q1017 -640 946 -640H893ZM1494 0 1497 -10 1533 -20Q1573 -31 1591 -69L1895 -660H1976L2070 -70Q2074 -35 2108 -20L2134 -10L2132 0H1881L1884 -10L1906 -18Q1941 -31 1935 -66L1912 -227H1699L1615 -65Q1607 -49 1612 -37Q1617 -25 1633 -20L1664 -10L1662 0ZM1866 -551 1709 -247H1909ZM2319 15Q2288 15 2268 -2Q2247 -18 2247 -50Q2247 -70 2251 -94Q2255 -117 2260 -144L2329 -460H2246L2249 -472L2285 -476Q2313 -479 2334 -490Q2355 -501 2374 -521L2470 -618H2485L2457 -481H2566L2561 -460H2452L2383 -127Q2379 -108 2377 -94Q2375 -81 2375 -72Q2375 -62 2381 -56Q2387 -50 2394 -50Q2408 -50 2424 -62Q2440 -73 2464 -96L2476 -86Q2451 -49 2411 -17Q2371 15 2319 15ZM2737 15Q2662 15 2615 -34Q2568 -83 2568 -173Q2568 -237 2590 -295Q2612 -353 2652 -398Q2691 -444 2743 -470Q2795 -496 2856 -496Q2919 -496 2952 -468Q2986 -439 2986 -392Q2986 -353 2950 -315Q2913 -277 2847 -246Q2781 -216 2692 -200Q2693 -131 2722 -99Q2751 -67 2802 -67Q2845 -67 2881 -90Q2917 -114 2942 -146L2952 -139Q2932 -100 2900 -65Q2869 -30 2828 -8Q2787 15 2737 15ZM2849 -469Q2826 -469 2800 -449Q2773 -429 2750 -394Q2726 -360 2710 -316Q2695 -271 2692 -221Q2802 -251 2848 -300Q2895 -349 2895 -411Q2895 -441 2882 -455Q2869 -469 2849 -469ZM3091 15Q3058 15 3038 -2Q3019 -19 3019 -51Q3019 -69 3023 -94Q3027 -120 3035 -160L3092 -436Q3100 -474 3106 -505Q3111 -536 3118 -575Q3125 -615 3086 -629L3069 -635L3071 -645L3267 -701L3273 -694L3150 -114Q3147 -99 3145 -88Q3143 -76 3143 -68Q3143 -46 3162 -46Q3187 -46 3235 -91L3245 -83Q3220 -46 3182 -16Q3144 15 3091 15ZM3465 -552Q3437 -552 3416 -570Q3396 -589 3396 -620Q3396 -655 3420 -678Q3445 -700 3476 -700Q3506 -700 3525 -681Q3544 -662 3544 -632Q3544 -598 3520 -575Q3496 -552 3465 -552ZM3372 15Q3341 15 3321 -1Q3301 -17 3301 -48Q3301 -66 3305 -91Q3309 -116 3314 -141L3361 -366Q3370 -407 3332 -424L3316 -432L3317 -443L3505 -497L3515 -488L3437 -126Q3433 -108 3431 -96Q3429 -83 3429 -71Q3429 -49 3449 -49Q3464 -49 3479 -58Q3494 -68 3517 -90L3526 -81Q3501 -44 3462 -14Q3424 15 3372 15ZM3753 15Q3678 15 3631 -34Q3584 -83 3584 -173Q3584 -237 3606 -295Q3628 -353 3668 -398Q3707 -444 3759 -470Q3811 -496 3872 -496Q3935 -496 3968 -468Q4002 -439 4002 -392Q4002 -353 3966 -315Q3929 -277 3863 -246Q3797 -216 3708 -200Q3709 -131 3738 -99Q3767 -67 3818 -67Q3861 -67 3897 -90Q3933 -114 3958 -146L3968 -139Q3948 -100 3916 -65Q3885 -30 3844 -8Q3803 15 3753 15ZM3865 -469Q3842 -469 3816 -449Q3789 -429 3766 -394Q3742 -360 3726 -316Q3711 -271 3708 -221Q3818 -251 3864 -300Q3911 -349 3911 -411Q3911 -441 3898 -455Q3885 -469 3865 -469ZM4035 7 4025 0 4101 -366Q4106 -392 4098 -404Q4090 -417 4071 -425L4056 -432L4058 -442L4232 -497L4242 -488L4215 -323Q4236 -371 4264 -410Q4292 -449 4323 -472Q4354 -496 4385 -496Q4416 -496 4435 -480Q4454 -463 4454 -436Q4454 -408 4438 -390Q4421 -372 4393 -372Q4371 -372 4351 -384Q4331 -395 4312 -417Q4277 -391 4252 -350Q4227 -308 4206 -259L4196 -213Q4185 -160 4175 -107Q4165 -54 4155 0Z"/></svg></a><p>Des petites idées, de grands scans.</p><div class="footer-right"><a class="button button-outline" href="https://github.com/Jokioholmes/Generateur-de-code-QR/releases/download/android-debug/qr-atelier-debug.apk" title="APK debug pour Android 7 ou supérieur"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Télécharger l’APK Android</a><span>© <span id="year"></span> QR Atelier</span><a href="https://github.com/Jokioholmes/Generateur-de-code-QR" target="_blank" rel="noopener noreferrer" aria-label="Voir le projet sur GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></div></div>
     </footer>
     <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden><span class="toast-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span id="toast-message"></span></div>
     <script type="module" src="/src/main.js"></script>

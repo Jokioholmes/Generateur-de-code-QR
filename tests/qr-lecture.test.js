@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import jsQR from 'jsqr';
 import { createQrSvg } from '../src/qr-renderer.js';
-import { buildPayload } from '../src/qr-utils.js';
+import { buildPayload, scanability } from '../src/qr-utils.js';
 import { addItem, loadHistory, MAX_ITEMS } from '../src/history.js';
 
 // Dessine les rectangles du SVG en pixels, puis relit l’image.
@@ -47,4 +47,11 @@ test('une collection pleine ne perd aucun élément', () => {
   assert.equal(result.status, 'full');
   assert.equal(result.items, items);
   assert.equal(loadHistory({ getItem: () => JSON.stringify(items) }).length, MAX_ITEMS);
+});
+
+test('un QR illisible est bloqué, un QR douteux est signalé', () => {
+  assert.equal(scanability('#777777', '#777777'), 'blocked');
+  assert.equal(scanability('#cccccc', '#ffffff'), 'blocked');
+  assert.equal(scanability('#ffffff', '#000000'), 'warn');
+  assert.equal(scanability('#141b34', '#ffffff'), 'ok');
 });
